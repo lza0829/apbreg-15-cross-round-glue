@@ -1,0 +1,308 @@
+:root {
+  --steel-0: #0f1419;
+  --steel-1: #1a222c;
+  --steel-2: #243040;
+  --mist: #d7dee8;
+  --fog: #9aa8ba;
+  --line: #3a4a5c;
+  --copper: #c47a3a;
+  --copper-2: #e09a55;
+  --ok: #3d8f6e;
+  --bad: #c45a4a;
+  --panel: #151c24;
+  --panel-2: #1c2632;
+  --ink: #e8eef6;
+  font-family: "Noto Sans SC", "Sora", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--steel-0);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(196, 122, 58, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(70, 110, 150, 0.2), transparent 50%),
+    linear-gradient(180deg, #121820 0%, #0f1419 40%, #0c1015 100%);
+}
+
+#root { min-height: 100vh; }
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: linear-gradient(180deg, var(--steel-1) 0%, #121920 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 1.25rem 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: "Sora", "Noto Sans SC", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--mist);
+}
+
+.brand p {
+  margin: 0.25rem 0 0;
+  color: var(--fog);
+  font-size: 0.86rem;
+}
+
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  width: 100%;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(58, 74, 92, 0.6);
+  margin-top: 0.35rem;
+}
+
+.nav-row button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fog);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: inherit;
+}
+
+.nav-row button:hover {
+  color: var(--mist);
+  border-color: var(--line);
+  background: rgba(36, 48, 64, 0.6);
+}
+
+.nav-row button.active {
+  color: var(--steel-0);
+  background: linear-gradient(180deg, var(--copper-2), var(--copper));
+  border-color: var(--copper);
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  background: var(--steel-1);
+  border-bottom: 1px solid var(--line);
+}
+
+.toolbar button,
+.content button {
+  border: 1px solid var(--copper);
+  background: linear-gradient(180deg, #3a2a1c, #2a1e14);
+  color: var(--copper-2);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: inherit;
+}
+
+.toolbar button.secondary,
+.content button.secondary {
+  border-color: var(--line);
+  background: var(--steel-2);
+  color: var(--mist);
+}
+
+.toolbar button:disabled,
+.content button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.chip {
+  font-size: 0.78rem;
+  color: var(--fog);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 0.25rem 0.55rem;
+  border-radius: 2px;
+}
+
+.chip strong { color: var(--mist); font-weight: 600; }
+
+.flash {
+  min-height: 1.4rem;
+  padding: 0.35rem 1.25rem;
+  color: var(--copper-2);
+  font-size: 0.88rem;
+  background: rgba(196, 122, 58, 0.08);
+  border-bottom: 1px solid rgba(58, 74, 92, 0.4);
+}
+
+.content {
+  flex: 1;
+  padding: 1rem 1.25rem 2rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.panel {
+  background: linear-gradient(160deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1rem 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem;
+  font-family: "Sora", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--mist);
+  letter-spacing: 0.04em;
+}
+
+.panel h3 {
+  margin: 1rem 0 0.45rem;
+  font-size: 0.95rem;
+  color: var(--copper-2);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--fog);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 860px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th { color: var(--fog); font-weight: 500; width: 28%; }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge.ok { background: rgba(61, 143, 110, 0.25); color: #7dcea0; }
+.badge.bad { background: rgba(196, 90, 74, 0.25); color: #f0a090; }
+
+.bridge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bridge-item {
+  border-left: 3px solid var(--copper);
+  padding: 0.45rem 0.65rem;
+  background: rgba(15, 20, 25, 0.55);
+}
+
+.bridge-item strong { display: block; margin-bottom: 0.2rem; }
+
+.wave-strip {
+  margin: 0.65rem 0;
+}
+
+.wave-strip .label {
+  font-size: 0.8rem;
+  color: var(--fog);
+  margin-bottom: 0.25rem;
+}
+
+.wave-strip .cells {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 0.35rem 0;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.wave-strip .cell {
+  width: 10px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: 1px;
+}
+
+.wave-strip .cell.hi { background: var(--copper-2); }
+.wave-strip .cell.lo { background: #2a3544; }
+
+.timeline {
+  max-height: 360px;
+  overflow: auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  border: 1px solid var(--line);
+  background: #0c1015;
+}
+
+.timeline .row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid rgba(58, 74, 92, 0.45);
+  color: #b8c4d4;
+}
+
+.export-box {
+  white-space: pre-wrap;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
+  background: #0c1015;
+  border: 1px solid var(--line);
+  padding: 0.85rem;
+  color: #c5d0de;
+  min-height: 160px;
+  line-height: 1.45;
+}
+
+.mono { font-family: "IBM Plex Mono", monospace; }

@@ -1,0 +1,7 @@
+# yosys：读入册从，检查锁存推断
+read_verilog ../rtl/apb_reg_slave.v ../rtl/apb_reg_top.v
+hierarchy -check -top apb_reg_top
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+stat
+write_verilog -noattr /tmp/apbreg_synth_out.v

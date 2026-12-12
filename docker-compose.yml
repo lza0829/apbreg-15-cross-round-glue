@@ -1,0 +1,17 @@
+name: apbreg
+services:
+  backend:
+    build: ./backend
+    ports: ["13090:13090"]
+    volumes:
+      - ./rtl:/workspace/rtl:ro
+      - ./tb:/workspace/tb:ro
+      - ./synth:/workspace/synth:ro
+    environment:
+      册从目录: /workspace
+      仿真耗时上限毫秒: "15000"
+      综合耗时上限毫秒: "30000"
+  frontend:
+    build: ./frontend
+    ports: ["8090:80"]
+    depends_on: [backend]
